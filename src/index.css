@@ -2,22 +2,20 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors */
-  --color-primary: #0F172B;
-  --color-sidebar: #172747;
-  --color-card: #26375B;
-  --color-card-hover: #30446D;
-  --color-accent: #22D3EE;
+  /* Navy Colors */
+  --color-primary: #0B142B;
+  --color-sidebar: #111F3D;
+  --color-card: #1A2B4D;
+  --color-card-hover: #263B63;
+  --color-accent: #8FA9D6;
   --color-text-primary: #F8FAFC;
-  --color-text-secondary: #A5B4CC;
+  --color-text-secondary: #B2C0D8;
   --color-favorite: #FBBF24;
-  --color-border: #3B4B6B;
-  --color-surface: #FFFFFF;
+  --color-border: #34496D;
+  --color-surface: #1A2B4D;
 
-  /* Font Family */
   --font-app: "Inter", sans-serif;
 
-  /* Font Sizes */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -26,18 +24,15 @@
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
 
-  /* Spacing */
   --spacing-page: 1.5rem;
   --spacing-section: 2rem;
   --spacing-sidebar: 1rem;
 
-  /* Border Radius */
   --radius-card: 0.75rem;
   --radius-button: 0.5rem;
   --radius-panel: 1rem;
 
-  /* Shadows */
-  --shadow-card: 0 4px 12px rgb(0 0 0 / 15%);
+  --shadow-card: 0 4px 12px rgb(0 0 0 / 25%);
 }
 
 body {
