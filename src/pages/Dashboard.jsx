@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
 
 const initialLinks = [
@@ -10,7 +10,8 @@ const initialLinks = [
     url: "https://react.dev",
     domain: "react.dev",
     category: "Frontend & React",
-    description: "React lets you build user interfaces out of individual pieces called components.",
+    description:
+      "React lets you build user interfaces out of individual pieces called components.",
     icon: "⚛",
     favorite: true,
   },
@@ -20,7 +21,8 @@ const initialLinks = [
     url: "https://tailwindcss.com",
     domain: "tailwindcss.com",
     category: "Frontend & React",
-    description: "A utility-first CSS framework packed with classes like flex, p-4, text-center and more.",
+    description:
+      "A utility-first CSS framework packed with classes like flex, p-4, text-center and more.",
     icon: "🌊",
     favorite: true,
   },
@@ -30,7 +32,8 @@ const initialLinks = [
     url: "https://vite.dev",
     domain: "vite.dev",
     category: "Frontend & React",
-    description: "Instant server start, lightning fast HMR, and rich features for modern web projects.",
+    description:
+      "Instant server start, lightning fast HMR, and rich features for modern web projects.",
     icon: "V",
     favorite: false,
   },
@@ -40,7 +43,8 @@ const initialLinks = [
     url: "https://lucide.dev",
     domain: "lucide.dev",
     category: "Frontend & React",
-    description: "Beautiful and consistent icon toolkit made by the community. Open-source and lightweight.",
+    description:
+      "Beautiful and consistent icon toolkit made by the community. Open-source and lightweight.",
     icon: "✦",
     favorite: false,
   },
@@ -50,7 +54,8 @@ const initialLinks = [
     url: "https://platform.openai.com",
     domain: "platform.openai.com",
     category: "AI & Tools",
-    description: "Explore developer resources, tutorials, API docs, and dynamic examples.",
+    description:
+      "Explore developer resources, tutorials, API docs, and dynamic examples.",
     icon: "◎",
     favorite: true,
   },
@@ -60,7 +65,8 @@ const initialLinks = [
     url: "https://huggingface.co",
     domain: "huggingface.co",
     category: "AI & Tools",
-    description: "Discover, download, and test thousands of open-source machine learning models.",
+    description:
+      "Discover, download, and test thousands of open-source machine learning models.",
     icon: "🤗",
     favorite: false,
   },
@@ -70,13 +76,16 @@ const initialLinks = [
     url: "https://martinfowler.com",
     domain: "martinfowler.com",
     category: "Reading List",
-    description: "A catalog of common architectural patterns for building reliable distributed systems.",
+    description:
+      "A catalog of common architectural patterns for building reliable systems.",
     icon: "▤",
     favorite: false,
   },
 ];
 
 function Dashboard() {
+  const navigate = useNavigate();
+
   const [links, setLinks] = useState(initialLinks);
   const [activeView, setActiveView] = useState("All Bookmarks");
   const [search, setSearch] = useState("");
@@ -84,7 +93,11 @@ function Dashboard() {
   const [sort, setSort] = useState("newest");
   const [darkMode, setDarkMode] = useState(true);
 
-  const categories = ["Frontend & React", "AI & Tools", "Reading List"];
+  const categories = [
+    "Frontend & React",
+    "AI & Tools",
+    "Reading List",
+  ];
 
   const filteredLinks = links
     .filter((link) => {
@@ -156,8 +169,13 @@ function Dashboard() {
 
   function addCollection() {
     const name = prompt("Enter collection name:");
+
     if (name) {
-      alert("Collection name: " + name + ". Collection creation will be added next.");
+      alert(
+        "Collection name: " +
+          name +
+          ". Collection creation will be added next."
+      );
     }
   }
 
@@ -165,6 +183,11 @@ function Dashboard() {
     filteredLinks.forEach((link) => {
       window.open(link.url, "_blank", "noopener,noreferrer");
     });
+  }
+
+  function handleLogout() {
+    localStorage.removeItem("accessToken");
+    navigate("/login", { replace: true });
   }
 
   return (
@@ -178,7 +201,9 @@ function Dashboard() {
         <p className="sidebar-title">SMART VIEWS</p>
 
         <button
-          className={`side-link ${activeView === "All Bookmarks" ? "active" : ""}`}
+          className={`side-link ${
+            activeView === "All Bookmarks" ? "active" : ""
+          }`}
           onClick={() => setActiveView("All Bookmarks")}
         >
           <span>▣</span>
@@ -187,12 +212,16 @@ function Dashboard() {
         </button>
 
         <button
-          className={`side-link ${activeView === "Favorites" ? "active" : ""}`}
+          className={`side-link ${
+            activeView === "Favorites" ? "active" : ""
+          }`}
           onClick={() => setActiveView("Favorites")}
         >
           <span>☆</span>
           Favorites
-          <small>{links.filter((link) => link.favorite).length}</small>
+          <small>
+            {links.filter((link) => link.favorite).length}
+          </small>
         </button>
 
         <div className="collection-heading">
@@ -203,7 +232,9 @@ function Dashboard() {
         {categories.map((category) => (
           <button
             key={category}
-            className={`side-link ${activeView === category ? "active" : ""}`}
+            className={`side-link ${
+              activeView === category ? "active" : ""
+            }`}
             onClick={() => setActiveView(category)}
           >
             <span>▱</span>
@@ -215,8 +246,7 @@ function Dashboard() {
         ))}
 
         <div className="sidebar-bottom">
-          <Link to="/login">Login</Link>
-          <Link to="/register">Create Account</Link>
+          <button onClick={handleLogout}>Logout</button>
         </div>
       </aside>
 
@@ -287,6 +317,7 @@ function Dashboard() {
               <article className="link-card" key={link.id}>
                 <div className={`card-preview preview-${link.id}`}>
                   <span className="preview-icon">{link.icon}</span>
+
                   {link.id === 2 && (
                     <span className="preview-version">4.3</span>
                   )}
@@ -296,7 +327,9 @@ function Dashboard() {
                   <div className="card-domain">
                     <span>🌐</span>
                     <span>{link.domain}</span>
-                    <span className="category-tag">{link.category}</span>
+                    <span className="category-tag">
+                      {link.category}
+                    </span>
                   </div>
 
                   <h3>{link.title}</h3>
@@ -304,7 +337,11 @@ function Dashboard() {
 
                   <div className="card-actions">
                     <button
-                      className={link.favorite ? "favorite active" : "favorite"}
+                      className={
+                        link.favorite
+                          ? "favorite active"
+                          : "favorite"
+                      }
                       onClick={() => toggleFavorite(link.id)}
                       title="Favorite"
                     >

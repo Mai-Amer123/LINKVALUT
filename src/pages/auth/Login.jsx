@@ -2,10 +2,23 @@
 import { useState } from "react";
 import { useFormik } from "formik";
 import { Link, useNavigate } from "react-router-dom";
+import {
+  FiMail,
+  FiLock,
+  FiEye,
+  FiEyeOff,
+  FiLogIn,
+  FiShield,
+} from "react-icons/fi";
+import { FcGoogle } from "react-icons/fc";
+import { FaGithub } from "react-icons/fa";
+import { login } from "../../services/authService";
 
 function Login() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const formik = useFormik({
     initialValues: {
@@ -13,16 +26,42 @@ function Login() {
       password: "",
       remember: false,
     },
-    onSubmit: () => {
-      navigate("/dashboard");
+
+    onSubmit: async (values) => {
+      try {
+        setError("");
+        setLoading(true);
+
+        const response = await login({
+          email: values.email,
+          password: values.password,
+        });
+
+        const token = response.data.accessToken;
+
+        localStorage.setItem("accessToken", token);
+
+        navigate("/dashboard");
+      } catch (error) {
+        setError(
+          error.response?.data?.message || "Login failed. Please try again."
+        );
+      } finally {
+        setLoading(false);
+      }
     },
   });
 
   return (
     <div className="login-page">
       <div className="login-heading">
-        <span className="login-badge">✥ Secure Sign In</span>
+        <span className="login-badge">
+          <FiShield />
+          Secure Sign In
+        </span>
+
         <h1>Welcome back</h1>
+
         <p>
           Sign in to your LinkVault account to access your saved links
           <br />
@@ -36,13 +75,15 @@ function Login() {
             <label>EMAIL ADDRESS</label>
 
             <div className="login-input">
-              <span>✉</span>
+              <FiMail className="login-icon" />
+
               <input
                 type="email"
                 name="email"
                 placeholder="you@example.com"
                 value={formik.values.email}
                 onChange={formik.handleChange}
+                required
               />
             </div>
           </div>
@@ -54,20 +95,24 @@ function Login() {
             </div>
 
             <div className="login-input">
-              <span>♙</span>
+              <FiLock className="login-icon" />
+
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
                 placeholder="Enter your password"
                 value={formik.values.password}
                 onChange={formik.handleChange}
+                required
               />
+
               <button
                 type="button"
                 className="login-eye"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
-                {showPassword ? "◉" : "◎"}
+                {showPassword ? <FiEyeOff /> : <FiEye />}
               </button>
             </div>
           </div>
@@ -82,8 +127,21 @@ function Login() {
             Remember me on this device
           </label>
 
-          <button type="submit" className="login-submit">
-            ↪ &nbsp; Sign In
+          {error && <p className="login-error">{error}</p>}
+
+          <button
+            type="submit"
+            className="login-submit"
+            disabled={loading}
+          >
+            {loading ? (
+              "Signing in..."
+            ) : (
+              <>
+                <FiLogIn />
+                Sign In
+              </>
+            )}
           </button>
         </form>
 
@@ -95,12 +153,12 @@ function Login() {
 
         <div className="login-social">
           <button type="button">
-            <strong className="google-letter">G</strong>
+            <FcGoogle />
             Google
           </button>
 
           <button type="button">
-            <strong>◉</strong>
+            <FaGithub />
             GitHub
           </button>
         </div>

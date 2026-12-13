@@ -15,6 +15,7 @@ import VerifyOTP from "./pages/auth/VerifyOTP";
 import ResetPassword from "./pages/auth/ResetPassword";
 
 import Dashboard from "./pages/Dashboard.jsx";
+import ProtectedRoute from "./ProtectedRoute";
 
 import "./App.css";
 
@@ -22,11 +23,6 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-
-        {/* Dashboard - Home Page */}
-        <Route path="/" element={<Dashboard />} />
-
-        {/* Authentication Pages */}
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
@@ -35,12 +31,12 @@ function App() {
           <Route path="/reset-password" element={<ResetPassword />} />
         </Route>
 
-        {/* Dashboard */}
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+        </Route>
 
-        {/* Not Found */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
   );

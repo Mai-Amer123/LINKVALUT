@@ -752,3 +752,461 @@
     padding: 25px 18px;
   }
 }
+
+/* Authentication Flow Pages */
+
+.auth-flow-page {
+  width: 100%;
+  max-width: 590px;
+  margin: auto;
+  padding: 25px 15px;
+  box-sizing: border-box;
+}
+
+.auth-flow-heading {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.auth-flow-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #263f79;
+  color: #dce7ff;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.auth-flow-heading h1 {
+  color: #fff;
+  font-size: 34px;
+  margin: 0 0 12px;
+}
+
+.auth-flow-heading p {
+  color: #aab8d4;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.auth-flow-heading strong {
+  color: #22D3EE;
+}
+
+.auth-flow-card {
+  width: 100%;
+  padding: 38px 34px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    145deg,
+    rgba(43, 67, 117, 0.85),
+    rgba(35, 49, 87, 0.9)
+  );
+  border: 1px solid rgba(130, 153, 197, 0.2);
+  border-radius: 17px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.auth-flow-input-group {
+  margin-bottom: 22px;
+}
+
+.auth-flow-input-group label {
+  display: block;
+  color: #f1f4fa;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.auth-flow-input-group input {
+  width: 100%;
+  height: 53px;
+  padding: 0 15px;
+  box-sizing: border-box;
+  background: rgba(101, 128, 177, 0.35);
+  border: 1px solid rgba(160, 181, 218, 0.3);
+  border-radius: 12px;
+  outline: none;
+  color: #fff;
+  font-size: 14px;
+}
+
+.auth-flow-input-group input:focus {
+  border-color: #22D3EE;
+}
+
+.auth-flow-input-group input::placeholder {
+  color: #bdc9df;
+}
+
+.auth-flow-submit {
+  width: 100%;
+  height: 52px;
+  background: #fff;
+  color: #0F172B;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.auth-flow-submit:hover {
+  background: #22D3EE;
+}
+
+.auth-flow-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-flow-resend {
+  text-align: center;
+  color: #b7c3d9;
+  font-size: 12px;
+  margin: 25px 0;
+}
+
+.auth-flow-resend button {
+  background: none;
+  border: none;
+  color: #22D3EE;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-flow-resend button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-flow-back {
+  text-align: center;
+  margin: 20px 0 0;
+  font-size: 12px;
+}
+
+.auth-flow-back a {
+  color: #d5deed;
+  text-decoration: none;
+}
+
+.auth-flow-back a:hover {
+  color: #22D3EE;
+}
+
+.auth-error {
+  color: #ff8b8b;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.auth-success {
+  color: #6ee7b7;
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+@media (max-width: 600px) {
+  .auth-flow-page {
+    padding: 20px 15px;
+  }
+
+  .auth-flow-heading h1 {
+    font-size: 27px;
+  }
+
+  .auth-flow-heading p {
+    font-size: 12px;
+  }
+
+  .auth-flow-card {
+    padding: 25px 18px;
+  }
+}
+
+/* ============================= */
+/* Authentication Icons Styling */
+/* ============================= */
+
+/* Login Input Icons */
+.login-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-input > svg,
+.login-input .login-icon {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  color: #bdc9df;
+  stroke-width: 1.8;
+}
+
+/* Login Input Focus */
+.login-input:focus-within {
+  border-color: #22D3EE;
+}
+
+/* Password Eye Icon */
+.login-eye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  background: transparent;
+  border: none;
+  color: #bdc9df;
+  cursor: pointer;
+}
+
+.login-eye svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.8;
+}
+
+.login-eye:hover {
+  color: #22D3EE;
+}
+
+/* Login Badge */
+.login-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.login-badge svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Login Button */
+.login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.login-submit svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Social Login Icons */
+.login-social button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.login-social button svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* Register Icons */
+.register-input > svg {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  color: #bdc9df;
+  stroke-width: 1.8;
+}
+
+.password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.social-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.social-buttons button svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Forget Password Icons */
+.forget-input > svg {
+  width: 19px;
+  height: 19px;
+  color: #bdc9df;
+  flex-shrink: 0;
+}
+
+/* Smooth Icon Transition */
+.login-input svg,
+.login-social button svg,
+.social-buttons button svg {
+  transition: color 0.2s ease;
+}
+
+/* Fix Login Icons */
+
+.login-input > svg {
+  width: 19px;
+  height: 19px;
+  color: #B2C0D8;
+  flex-shrink: 0;
+}
+
+.login-eye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #B2C0D8;
+  cursor: pointer;
+}
+
+.login-eye svg {
+  width: 19px;
+  height: 19px;
+}
+
+.login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.login-social button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.login-social button svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Register Icons */
+
+.register-input > svg {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.register-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.register-badge svg {
+  width: 15px;
+  height: 15px;
+}
+
+.register-submit,
+.social-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.register-submit svg,
+.social-buttons button svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* Forget Password Icons */
+
+.forget-input > svg {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.forget-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.forget-submit svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Reset Password Icons */
+
+.reset-password-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reset-password-input > svg {
+  width: 19px;
+  height: 19px;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.reset-password-input input {
+  flex: 1;
+  min-width: 0;
+}
+
+.reset-password-input button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.reset-password-input button svg {
+  width: 19px;
+  height: 19px;
+}
